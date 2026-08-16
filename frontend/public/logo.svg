@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" role="img" aria-label="Sovann">
+  <rect width="512" height="512" rx="96" fill="#1d1a16"/>
+  <circle cx="256" cy="256" r="150" fill="none" stroke="#a8441d" stroke-width="26"/>
+  <circle cx="256" cy="256" r="86" fill="#a8441d"/>
+  <text x="256" y="414" text-anchor="middle" font-family="Georgia, serif" font-size="46" letter-spacing="10" fill="#faf8f4">SOVANN</text>
+</svg>

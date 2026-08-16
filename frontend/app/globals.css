@@ -1,0 +1,413 @@
+@import "tailwindcss";
+
+/* ------------------------------------------------------------------ */
+/*  SOVANN — design system                                             */
+/*  Warm editorial palette, one clay accent, Khmer-ready typography.   */
+/* ------------------------------------------------------------------ */
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ---- Semantic tokens (light) ------------------------------------ */
+:root {
+  --paper: #faf8f4; /* warm off-white page background */
+  --surface: #ffffff; /* cards & raised surfaces */
+  --surface-raised: #ffffff;
+  --ink: #1d1a16; /* near-black warm text */
+  --ink-soft: #4b453d;
+  --muted: #78715f;
+  --faint: #a49c8b;
+  --line: #e8e3d9; /* hairline borders */
+  --line-strong: #d5cdbd;
+
+  --accent: #a8441d; /* clay / vermilion — single editorial accent */
+  --accent-strong: #a8441d;
+  --accent-soft: #f6e4d6;
+  --on-accent: #fffaf5;
+
+  --shadow-card: 0 1px 2px rgb(29 26 22 / 0.05), 0 6px 18px rgb(29 26 22 / 0.04);
+  --shadow-card-hover: 0 2px 4px rgb(29 26 22 / 0.05), 0 14px 34px rgb(29 26 22 / 0.09);
+  --shadow-header: 0 1px 0 rgb(29 26 22 / 0.04), 0 8px 24px rgb(29 26 22 / 0.05);
+}
+
+/* ---- Semantic tokens (dark) — designed, not inverted ------------ */
+.dark {
+  --paper: #14120e;
+  --surface: #1c1914;
+  --surface-raised: #221e18;
+  --ink: #f2ede3;
+  --ink-soft: #d3ccbe;
+  --muted: #a79e8c;
+  --faint: #776f5f;
+  --line: #2d2820;
+  --line-strong: #3d362b;
+
+  --accent: #e0956a; /* lighter clay for contrast on dark */
+  --accent-strong: #d27a49;
+  --accent-soft: #33241a;
+  --on-accent: #1d1a16;
+
+  --shadow-card: 0 1px 2px rgb(0 0 0 / 0.35);
+  --shadow-card-hover: 0 2px 6px rgb(0 0 0 / 0.4), 0 16px 36px rgb(0 0 0 / 0.45);
+  --shadow-header: 0 1px 0 rgb(0 0 0 / 0.4), 0 8px 24px rgb(0 0 0 / 0.35);
+}
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-surface: var(--surface);
+  --color-surface-raised: var(--surface-raised);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-muted: var(--muted);
+  --color-faint: var(--faint);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-accent: var(--accent);
+  --color-accent-strong: var(--accent-strong);
+  --color-accent-soft: var(--accent-soft);
+  --color-on-accent: var(--on-accent);
+
+  --font-sans: var(--font-inter), var(--font-noto-khmer), ui-sans-serif, system-ui, -apple-system,
+    "Segoe UI", sans-serif;
+  --font-serif: var(--font-source-serif), var(--font-noto-khmer-serif), Georgia, "Times New Roman",
+    serif;
+
+  --shadow-card: var(--shadow-card);
+  --shadow-card-hover: var(--shadow-card-hover);
+  --shadow-header: var(--shadow-header);
+}
+
+/* ---- Static brand scale (same in both themes) ------------------- */
+@theme {
+  --color-brand-50: #fbf4ee;
+  --color-brand-100: #f6e3d4;
+  --color-brand-200: #ecc5a6;
+  --color-brand-300: #e0a073;
+  --color-brand-400: #d07a47;
+  --color-brand-500: #c05a27;
+  --color-brand-600: #a8441d;
+  --color-brand-700: #853313;
+  --color-brand-800: #662712;
+  --color-brand-900: #4b1d0e;
+
+  --animate-shimmer: shimmer 1.9s ease-in-out infinite;
+  --animate-fade-up: fade-up 0.5s ease-out both;
+  --animate-rise: rise 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-pop: pop 0.35s ease-out;
+  --animate-pulse-soft: pulse-soft 2.4s ease-in-out infinite;
+  --animate-menu-in: menu-in 0.2s ease-out both;
+
+  @keyframes shimmer {
+    0% {
+      background-position: -200% 0;
+    }
+    100% {
+      background-position: 200% 0;
+    }
+  }
+  @keyframes fade-up {
+    from {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(14px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  @keyframes pop {
+    0% {
+      transform: scale(1);
+    }
+    40% {
+      transform: scale(1.22);
+    }
+    100% {
+      transform: scale(1);
+    }
+  }
+  @keyframes pulse-soft {
+    0%,
+    100% {
+      opacity: 1;
+    }
+    50% {
+      opacity: 0.55;
+    }
+  }
+  @keyframes menu-in {
+    from {
+      opacity: 0;
+      transform: translateY(-6px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/*  Base                                                               */
+/* ------------------------------------------------------------------ */
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background-color: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: var(--accent-soft);
+  color: var(--ink);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+/* Slightly taller text + breathing room for Khmer script anywhere it appears */
+[lang="km"] {
+  line-height: 1.9;
+}
+
+/* ------------------------------------------------------------------ */
+/*  Typography scale                                                   */
+/* ------------------------------------------------------------------ */
+
+@layer components {
+  /* Article headline — a simple bold headline (sans), clearly larger than
+     body text but not a towering serif display. Same treatment for Khmer
+     and English editions. */
+  .text-headline {
+    font-family: var(--font-sans);
+    font-size: clamp(1.6rem, 1.42rem + 0.9vw, 2.15rem);
+    line-height: 1.28;
+    letter-spacing: -0.012em;
+    font-weight: 700;
+    text-wrap: balance;
+  }
+
+  /* Page / section-landing H1 — smaller than the article display. */
+  .text-h1 {
+    font-family: var(--font-serif);
+    font-size: clamp(1.55rem, 1.35rem + 1.4vw, 2.3rem);
+    line-height: 1.18;
+    letter-spacing: -0.015em;
+    font-weight: 700;
+    text-wrap: balance;
+  }
+
+  .text-h2 {
+    font-family: var(--font-serif);
+    font-size: clamp(1.35rem, 1.18rem + 0.9vw, 1.85rem);
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+    font-weight: 700;
+    text-wrap: balance;
+  }
+
+  .text-h3 {
+    font-family: var(--font-serif);
+    font-size: clamp(1.1rem, 1.04rem + 0.32vw, 1.3rem);
+    line-height: 1.3;
+    font-weight: 700;
+    text-wrap: balance;
+  }
+
+  .text-h4 {
+    font-family: var(--font-serif);
+    font-size: 1.02rem;
+    line-height: 1.35;
+    font-weight: 700;
+    text-wrap: balance;
+  }
+
+  .text-body-lg {
+    font-size: clamp(1.0625rem, 1.02rem + 0.16vw, 1.125rem);
+    line-height: 1.7;
+  }
+
+  .text-body {
+    font-size: 1rem;
+    line-height: 1.7;
+  }
+
+  .text-body-sm {
+    font-size: 0.9375rem;
+    line-height: 1.6;
+  }
+
+  .text-caption {
+    font-size: 0.8125rem;
+    line-height: 1.5;
+  }
+
+  /* small uppercase label — e.g. section kickers, metadata */
+  .text-kicker {
+    font-size: 0.75rem;
+    line-height: 1.4;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .text-meta {
+    font-size: 0.8125rem;
+    line-height: 1.4;
+    color: var(--muted);
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/*  Article reading styles                                             */
+/* ------------------------------------------------------------------ */
+
+@layer components {
+  .prose-article {
+    font-family: var(--font-serif);
+    font-size: clamp(1.0625rem, 1.02rem + 0.16vw, 1.125rem);
+    line-height: 1.78;
+    color: var(--ink-soft);
+  }
+
+  .prose-article p + p {
+    margin-top: 1.4em;
+  }
+
+  .prose-article h2 {
+    font-family: var(--font-serif);
+    font-weight: 700;
+    color: var(--ink);
+    font-size: clamp(1.35rem, 1.2rem + 0.7vw, 1.7rem);
+    line-height: 1.25;
+    margin-top: 2em;
+    margin-bottom: 0.75em;
+    text-wrap: balance;
+  }
+
+  .prose-article h3 {
+    font-family: var(--font-serif);
+    font-weight: 700;
+    color: var(--ink);
+    font-size: 1.2rem;
+    line-height: 1.3;
+    margin-top: 1.8em;
+    margin-bottom: 0.6em;
+    text-wrap: balance;
+  }
+
+  .prose-article blockquote {
+    border-left: 3px solid var(--accent);
+    padding-left: 1.25rem;
+    margin: 1.8em 0;
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: 1.15em;
+    color: var(--ink);
+    text-wrap: balance;
+  }
+
+  .prose-article ul {
+    list-style: disc;
+    padding-left: 1.4rem;
+    margin: 1.4em 0;
+  }
+
+  .prose-article li {
+    margin: 0.45em 0;
+  }
+
+  .prose-article strong {
+    color: var(--ink);
+    font-weight: 650;
+  }
+
+  .prose-article a {
+    color: var(--accent);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    text-decoration-color: color-mix(in srgb, var(--accent) 45%, transparent);
+  }
+
+  /* Khmer reads better slightly larger with more leading */
+  .prose-article[lang="km"] {
+    font-size: 1.1em;
+    line-height: 2;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/*  Utilities                                                          */
+/* ------------------------------------------------------------------ */
+
+@layer utilities {
+  /* skeleton loading blocks */
+  .skeleton {
+    border-radius: 0.375rem;
+    background: linear-gradient(
+      100deg,
+      color-mix(in srgb, var(--muted) 12%, transparent) 40%,
+      color-mix(in srgb, var(--muted) 22%, transparent) 50%,
+      color-mix(in srgb, var(--muted) 12%, transparent) 60%
+    );
+    background-size: 200% 100%;
+    animation: var(--animate-shimmer);
+  }
+
+  .safe-bottom {
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+
+  /* hide scrollbars for chip rows while keeping scroll */
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* subtle underline link for editorial inline links */
+  .link-underline {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+    text-decoration-color: color-mix(in srgb, var(--accent) 40%, transparent);
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/*  Motion                                                             */
+/* ------------------------------------------------------------------ */
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

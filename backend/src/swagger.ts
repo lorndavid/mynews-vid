@@ -1,0 +1,101 @@
+export const swaggerSpec = {
+  openapi: "3.0.3",
+  info: {
+    title: "Sovann News API",
+    version: "1.0.0",
+    description:
+      "Backend API for the Sovann Cambodia news platform — public read endpoints under /api/v1 and a permission-protected admin API under /api/v1/admin. All responses use `{ success, data, meta }` / `{ success, error }` envelopes with camelCase fields.",
+  },
+  servers: [{ url: "/api/v1", description: "Version 1" }],
+  tags: [
+    { name: "Auth", description: "Login, refresh, logout, password reset" },
+    { name: "Articles", description: "Public article feeds and detail" },
+    { name: "Categories" },
+    { name: "Authors" },
+    { name: "Tags" },
+    { name: "Search" },
+    { name: "Breaking News" },
+    { name: "Advertisements" },
+    { name: "Sponsored" },
+    { name: "Comments" },
+    { name: "Media", description: "Upload + media library (admin)" },
+    { name: "Analytics", description: "Dashboard and content analytics (admin)" },
+  ],
+  paths: {
+    "/auth/login": {
+      post: {
+        tags: ["Auth"],
+        summary: "Log in with email + password",
+        requestBody: { required: true, content: { "application/json": { schema: { type: "object", required: ["email", "password"], properties: { email: { type: "string", format: "email" }, password: { type: "string" } } } } } },
+        responses: { "200": { description: "User + auth cookies set" } },
+      },
+    },
+    "/auth/refresh": { post: { tags: ["Auth"], summary: "Rotate the refresh token", responses: { "200": { description: "New token pair" } } } },
+    "/auth/logout": { post: { tags: ["Auth"], summary: "Revoke the refresh token", responses: { "200": { description: "ok" } } } },
+    "/auth/me": { get: { tags: ["Auth"], summary: "Current user", security: [{ cookieAuth: [] }], responses: { "200": { description: "User profile" } } } },
+    "/articles": {
+      get: {
+        tags: ["Articles"],
+        summary: "List published articles (filterable)",
+        parameters: [
+          { name: "category", in: "query", schema: { type: "string" } },
+          { name: "tag", in: "query", schema: { type: "string" } },
+          { name: "author", in: "query", schema: { type: "string" } },
+          { name: "type", in: "query", schema: { type: "string", enum: ["news", "opinion", "sponsored", "video", "photo", "feature"] } },
+          { name: "page", in: "query", schema: { type: "integer" } },
+          { name: "pageSize", in: "query", schema: { type: "integer" } },
+        ],
+        responses: { "200": { description: "Paginated article list" } },
+      },
+    },
+    "/articles/latest": { get: { tags: ["Articles"], summary: "Latest published articles", responses: { "200": { description: "Array of articles" } } } },
+    "/articles/featured": { get: { tags: ["Articles"], summary: "Featured articles", responses: { "200": { description: "Array of articles" } } } },
+    "/articles/trending": { get: { tags: ["Articles"], summary: "Trending articles (score-based)", responses: { "200": { description: "Array of articles" } } } },
+    "/articles/most-read": {
+      get: {
+        tags: ["Articles"],
+        summary: "Most-read articles",
+        parameters: [{ name: "period", in: "query", schema: { type: "string", enum: ["today", "week", "month"] } }],
+        responses: { "200": { description: "Array of articles" } },
+      },
+    },
+    "/articles/{slug}": { get: { tags: ["Articles"], summary: "Get a published article by slug", parameters: [{ name: "slug", in: "path", required: true, schema: { type: "string" } }], responses: { "200": { description: "Article detail" }, "404": { description: "Not found" } } } },
+    "/articles/{id}/view": { post: { tags: ["Articles"], summary: "Track an article view", parameters: [{ name: "id", in: "path", required: true, schema: { type: "string" } }], responses: { "200": { description: "ok" } } } },
+    "/categories": { get: { tags: ["Categories"], summary: "All active categories", responses: { "200": { description: "Array of categories" } } } },
+    "/authors": { get: { tags: ["Authors"], summary: "All active authors", responses: { "200": { description: "Array of authors" } } } },
+    "/tags": { get: { tags: ["Tags"], summary: "Popular tags", responses: { "200": { description: "Array of tags" } } } },
+    "/search": {
+      get: {
+        tags: ["Search"],
+        summary: "Full-text search (Khmer + English)",
+        parameters: [
+          { name: "q", in: "query", schema: { type: "string" } },
+          { name: "category", in: "query", schema: { type: "string" } },
+          { name: "author", in: "query", schema: { type: "string" } },
+          { name: "tag", in: "query", schema: { type: "string" } },
+          { name: "sort", in: "query", schema: { type: "string", enum: ["relevance", "newest"] } },
+          { name: "timeframe", in: "query", schema: { type: "string", enum: ["day", "week", "month", "all"] } },
+        ],
+        responses: { "200": { description: "Paginated search results" } },
+      },
+    },
+    "/breaking-news": { get: { tags: ["Breaking News"], summary: "Active breaking news alerts", responses: { "200": { description: "Array of alerts" } } } },
+    "/advertisements": { get: { tags: ["Advertisements"], summary: "Active ads (optionally by slot)", parameters: [{ name: "slot", in: "query", schema: { type: "string" } }], responses: { "200": { description: "Array of ad units" } } } },
+    "/sponsored": { get: { tags: ["Sponsored"], summary: "Sponsored articles (clearly labeled)", responses: { "200": { description: "Array of sponsored articles" } } } },
+    "/comments": {
+      get: { tags: ["Comments"], summary: "Approved comments for an article", parameters: [{ name: "articleId", in: "query", required: true, schema: { type: "string" } }], responses: { "200": { description: "Paginated comments" } } },
+      post: { tags: ["Comments"], summary: "Post a comment (goes to moderation)", responses: { "201": { description: "Comment created" } } },
+    },
+    "/newsletter/subscribe": { post: { tags: ["Newsletter"], summary: "Subscribe an email", responses: { "201": { description: "Subscription created" } } } },
+    "/settings": { get: { tags: ["Settings"], summary: "Public site settings", responses: { "200": { description: "Settings object" } } } },
+    "/admin/articles": { get: { tags: ["Articles"], summary: "Admin article list (all statuses)", security: [{ cookieAuth: [] }], responses: { "200": { description: "Paginated articles" } } } },
+    "/admin/media/upload": { post: { tags: ["Media"], summary: "Upload images (multipart, field `files`)", security: [{ cookieAuth: [] }], responses: { "201": { description: "Uploaded media records" } } } },
+    "/admin/analytics/dashboard": { get: { tags: ["Analytics"], summary: "Dashboard statistics", security: [{ cookieAuth: [] }], responses: { "200": { description: "Dashboard stats" } } } },
+  },
+  components: {
+    securitySchemes: {
+      cookieAuth: { type: "apiKey", in: "cookie", name: "access_token" },
+      bearerAuth: { type: "http", scheme: "bearer" },
+    },
+  },
+};
