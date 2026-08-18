@@ -60,6 +60,8 @@ export const cacheKeys = {
   ads: (slot: string) => `ads:${slot}`,
   sponsored: "sponsored",
   settings: "site-settings",
+  siteConfig: "site-config",
+  ticker: "live-ticker",
   homepage: "homepage",
   viewKey: (id: string) => `views:${id}`,
   viewDayKey: (id: string, day: string) => `views:${id}:${day}`,

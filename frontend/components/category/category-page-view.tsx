@@ -118,7 +118,7 @@ export function CategoryPageView({
         <aside className="space-y-10 lg:col-span-1">
           <TrendingNews articles={mostRead} locale={locale} title={t(locale, "category.mostRead")} />
           {sidebarAd && (
-            <AdBanner slot="sidebar" label={sidebarAd.label[locale]} sponsorSlug={sidebarAd.sponsor} locale={locale} />
+            <AdBanner slot="sidebar" label={sidebarAd.label[locale]} sponsorSlug={sidebarAd.sponsor} locale={locale} ad={sidebarAd} />
           )}
           <NewsletterSignup locale={locale} />
         </aside>

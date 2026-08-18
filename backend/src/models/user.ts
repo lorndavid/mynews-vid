@@ -18,6 +18,8 @@ export interface UserDoc {
   lastLoginAt?: Date;
   refreshTokens: RefreshTokenEntry[];
   emailVerified: boolean;
+  /** Per-user UI preferences (e.g. admin dashboard language). */
+  preferences: { language: "km" | "en" };
   createdAt: Date;
   updatedAt: Date;
 }
@@ -42,6 +44,7 @@ const userSchema = new mongoose.Schema<UserDoc>(
     lastLoginAt: { type: Date },
     refreshTokens: { type: [refreshTokenSchema], default: [] },
     emailVerified: { type: Boolean, default: false },
+    preferences: { type: { language: { type: String, enum: ["km", "en"], default: "en" } }, default: { language: "en" } },
   },
   { timestamps: true },
 );

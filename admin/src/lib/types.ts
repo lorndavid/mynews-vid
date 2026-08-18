@@ -10,6 +10,7 @@ export interface User {
   avatarSeed?: string;
   lastLoginAt: string | null;
   createdAt: string;
+  preferences?: { language: "km" | "en" };
 }
 
 export interface Article {

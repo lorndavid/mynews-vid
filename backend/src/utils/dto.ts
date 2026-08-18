@@ -95,7 +95,11 @@ export interface AdUnitDTO {
   sponsor: string;
   label: Localized;
   targetUrl?: string;
+  openInNewTab?: boolean;
   image?: ArticleImageDTO | null;
+  /** Responsive banner images — desktop takes priority on wide screens. */
+  desktopImage?: ArticleImageDTO | null;
+  mobileImage?: ArticleImageDTO | null;
 }
 
 export interface BreakingItemDTO {
@@ -230,14 +234,17 @@ export function toSponsorDTO(sponsor: SponsorDoc): SponsorDTO {
   };
 }
 
-export function toAdUnitDTO(ad: AdvertisementDoc, image?: (MediaDoc & { _id: unknown }) | null): AdUnitDTO {
+export function toAdUnitDTO(ad: AdvertisementDoc, image?: (MediaDoc & { _id: unknown }) | null, desktopImage?: (MediaDoc & { _id: unknown }) | null, mobileImage?: (MediaDoc & { _id: unknown }) | null): AdUnitDTO {
   return {
     id: String(ad._id),
     slot: ad.placement,
     sponsor: ad.sponsor,
     label: ad.label ?? { en: "Advertisement", km: "ពាណិជ្ជកម្ម" },
     targetUrl: ad.targetUrl,
+    openInNewTab: ad.openInNewTab ?? false,
     image: mediaToImage(image),
+    desktopImage: mediaToImage(desktopImage),
+    mobileImage: mediaToImage(mobileImage),
   };
 }
 

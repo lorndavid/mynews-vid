@@ -53,7 +53,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
         {/* Ad — after the hero, before the news flow */}
         {leaderboard && (
           <div className="mt-8 sm:mt-10">
-            <LeaderboardAd label={leaderboard.label[locale]} sponsorSlug={leaderboard.sponsor} locale={locale} />
+            <LeaderboardAd label={leaderboard.label[locale]} sponsorSlug={leaderboard.sponsor} locale={locale} ad={leaderboard} />
           </div>
         )}
 
@@ -70,7 +70,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
               <TrendingTopics locale={locale} />
               {sidebar && (
                 <div className="mt-6">
-                  <AdBanner slot="sidebar" label={sidebar.label[locale]} sponsorSlug={sidebar.sponsor} locale={locale} />
+                  <AdBanner slot="sidebar" label={sidebar.label[locale]} sponsorSlug={sidebar.sponsor} locale={locale} ad={sidebar} />
                 </div>
               )}
             </Reveal>
@@ -85,7 +85,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
               {/* Editorial → ad → editorial rhythm between sections */}
               {inContent && i === 2 && (
                 <div className="mt-10 sm:mt-12">
-                  <AdBanner slot="in-content" label={inContent.label[locale]} sponsorSlug={inContent.sponsor} locale={locale} />
+                  <AdBanner slot="in-content" label={inContent.label[locale]} sponsorSlug={inContent.sponsor} locale={locale} ad={inContent} />
                 </div>
               )}
             </Reveal>

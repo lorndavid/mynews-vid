@@ -145,10 +145,20 @@ export function publicUser(user: UserDoc) {
     permissions: user.permissions ?? [],
     avatarSeed: user.avatarSeed,
     lastLoginAt: user.lastLoginAt?.toISOString() ?? null,
+    preferences: user.preferences ?? { language: "en" },
   };
 }
 
 export function me(user: UserDoc) {
+  return publicUser(user);
+}
+
+export async function updatePreferences(userId: string, prefs: { language?: "km" | "en" }, req: Request) {
+  const user = await User.findById(userId);
+  if (!user) throw new NotFoundError("User");
+  if (prefs.language) user.preferences = { language: prefs.language };
+  await user.save();
+  await audit(req, "update", "user", String(user._id), { action: "preferences" });
   return publicUser(user);
 }
 

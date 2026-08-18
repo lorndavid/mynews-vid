@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { Inter, Noto_Sans_Khmer, Noto_Serif_Khmer, Source_Serif_4 } from "next/font/google";
 import "../globals.css";
 import { Header } from "@/components/layout/header";
+import { LiveTicker } from "@/components/news/live-ticker";
 import { Footer } from "@/components/layout/footer";
 import { BackToTop } from "@/components/ui/back-to-top";
 import { JsonLd } from "@/components/seo/json-ld";
@@ -75,6 +76,7 @@ export default async function LocaleLayout({
           {locale === "km" ? "រំលងទៅខ្លឹមសារសំខាន់" : "Skip to main content"}
         </a>
         <Header locale={locale} />
+        <LiveTicker locale={locale} />
         <main id="main-content" className="flex-1">
           {children}
         </main>

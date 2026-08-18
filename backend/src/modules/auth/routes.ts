@@ -79,4 +79,15 @@ router.get(
   }),
 );
 
+/** Update the signed-in admin's UI preferences (e.g. dashboard language). */
+router.patch(
+  "/me/preferences",
+  requireAuth,
+  validate({ body: z.object({ language: z.enum(["km", "en"]).optional() }) }),
+  asyncHandler(async (req, res) => {
+    const user = await auth.updatePreferences(String((req as AuthRequest).user!._id), req.body as { language?: "km" | "en" }, req);
+    ok(res, user);
+  }),
+);
+
 export default router;

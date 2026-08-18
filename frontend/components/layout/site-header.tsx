@@ -12,6 +12,8 @@ import { LanguageSwitcher } from "@/components/navigation/language-switcher";
 import { ThemeToggle } from "@/components/navigation/theme-toggle";
 import { SearchOverlay } from "@/components/search/search-overlay";
 import { LiveClock } from "@/components/navigation/live-clock";
+import { SiteLogo } from "@/components/brand/site-logo";
+import { useSiteConfig } from "@/lib/api/siteConfig";
 import type { Locale } from "@/lib/types";
 
 /**
@@ -37,6 +39,7 @@ export function SiteHeader({
   /** Extra site-wide links (search, authors, video, about…) shown under "More". */
   moreItems?: MobileNavItem[];
 }) {
+  const config = useSiteConfig();
   const [topHidden, setTopHidden] = useState(false);
   const [open, setOpen] = useState<string | null>(null);
   const [focusPanel, setFocusPanel] = useState(false);
@@ -137,7 +140,8 @@ export function SiteHeader({
               <LiveClock locale={locale} variant="topbar" />
               <div className="flex shrink-0 items-center gap-1.5">
                 <ThemeToggle locale={locale} />
-                <LanguageSwitcher locale={locale} />
+                {/* Language switcher visibility is admin-controlled (site config). */}
+                {config?.language.showLanguageSwitcher !== false && <LanguageSwitcher locale={locale} />}
               </div>
             </Container>
           </div>
@@ -149,11 +153,8 @@ export function SiteHeader({
         <Container className="flex h-[3.75rem] items-center justify-between gap-2 sm:h-[4.5rem]">
           <div className="flex min-w-0 items-center gap-0.5 sm:gap-1.5">
             <MobileNav items={mobileItems} moreItems={moreItems} locale={locale} />
-            <Link href={homeHref(locale)} className="group flex items-baseline gap-2 rounded-sm" aria-label="Sovann — home">
-              <span className="font-serif text-[1.4rem] font-bold tracking-tight text-ink sm:text-[1.65rem]">
-                SOVANN
-              </span>
-              <span className="hidden text-caption font-medium text-muted sm:inline">សូវ៉ាន់</span>
+            <Link href={homeHref(locale)} className="group flex items-center rounded-sm" aria-label="Sovann — home">
+              <SiteLogo locale={locale} />
             </Link>
           </div>
 

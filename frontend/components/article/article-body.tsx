@@ -3,7 +3,7 @@ import { AdBanner } from "@/components/advertising/ad-banner";
 import { getTag } from "@/lib/data";
 import { t } from "@/lib/i18n";
 import { searchHref } from "@/lib/links";
-import type { Article, ContentBlock, Locale } from "@/lib/types";
+import type { AdUnit, Article, ContentBlock, Locale } from "@/lib/types";
 
 function Block({ block, locale }: { block: ContentBlock; locale: Locale }) {
   switch (block.type) {
@@ -66,7 +66,7 @@ export function ArticleBody({
 }: {
   article: Article;
   locale: Locale;
-  inContentAd?: { label: string; sponsorSlug: string };
+  inContentAd?: { label: string; sponsorSlug: string; ad?: AdUnit | null };
 }) {
   const blocks = article.content;
   const adIndex = inContentAd ? Math.min(blocks.length - 1, Math.max(2, Math.floor(blocks.length / 2))) : -1;
@@ -78,7 +78,7 @@ export function ArticleBody({
           <Block block={block} locale={locale} />
           {inContentAd && i === adIndex && (
             <div className="my-10">
-              <AdBanner slot="in-content" label={inContentAd.label} sponsorSlug={inContentAd.sponsorSlug} locale={locale} />
+              <AdBanner slot="in-content" label={inContentAd.label} sponsorSlug={inContentAd.sponsorSlug} locale={locale} ad={inContentAd.ad} />
             </div>
           )}
         </div>

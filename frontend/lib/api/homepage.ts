@@ -1,5 +1,5 @@
 import { apiFetch } from "./client";
-import type { Article, BreakingItem, Category } from "../types";
+import type { AdUnit, Article, BreakingItem, Category } from "../types";
 
 export interface HomepagePayload {
   breaking: BreakingItem[];
@@ -12,7 +12,7 @@ export interface HomepagePayload {
   picks: Article[];
   trending: Article[];
   sponsored: Article[];
-  ads: Record<string, Array<{ id: string; slot: string; sponsor: string; label: { en: string; km: string } }>>;
+  ads: Record<string, AdUnit[]>;
 }
 
 /** One optimized request that returns everything the homepage needs. */

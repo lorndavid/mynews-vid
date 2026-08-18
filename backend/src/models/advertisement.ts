@@ -13,6 +13,7 @@ export interface AdvertisementDoc {
   mobileImageId?: mongoose.Types.ObjectId | null;
   desktopImageId?: mongoose.Types.ObjectId | null;
   targetUrl?: string;
+  openInNewTab?: boolean;
   placement: AdPlacement;
   startAt?: Date | null;
   endAt?: Date | null;
@@ -35,6 +36,7 @@ const adSchema = new mongoose.Schema<AdvertisementDoc>(
     mobileImageId: { type: mongoose.Schema.Types.ObjectId, ref: "Media", default: null },
     desktopImageId: { type: mongoose.Schema.Types.ObjectId, ref: "Media", default: null },
     targetUrl: { type: String },
+    openInNewTab: { type: Boolean, default: false },
     placement: { type: String, enum: ["top-banner", "leaderboard", "sidebar", "in-content", "mobile-banner", "homepage-feature", "category-banner"], required: true, index: true },
     startAt: { type: Date, default: null },
     endAt: { type: Date, default: null },

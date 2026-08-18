@@ -9,6 +9,7 @@
  * layer so the site never renders blank — matching the "no blank pages" rule.
  */
 import type {
+  AdUnit,
   Article,
   Author,
   BreakingItem,
@@ -211,7 +212,7 @@ export interface CategoryPageData {
   totalPages: number;
   current: number;
   mostRead: Article[];
-  sidebarAd: { label: { en: string; km: string }; sponsor: string } | undefined;
+  sidebarAd: AdUnit | undefined;
 }
 
 /**
@@ -325,13 +326,11 @@ export async function fetchHomeSections(): Promise<Array<{ category: Category; a
 }
 
 /** Ad unit for the homepage (first active unit in the slot). */
-async function fetchAd(slot: "leaderboard" | "sidebar" | "in-content"): Promise<{ label: { en: string; km: string }; sponsor: string } | undefined> {
+async function fetchAd(slot: "leaderboard" | "sidebar" | "in-content"): Promise<AdUnit | undefined> {
   if (isMockMode()) return mock.adBySlot.get(slot);
   try {
     const ads = await getActiveAds(slot);
-    const ad = ads[0];
-    if (!ad) return undefined;
-    return { label: ad.label, sponsor: ad.sponsor };
+    return ads[0];
   } catch {
     return mock.adBySlot.get(slot);
   }
@@ -359,9 +358,9 @@ export interface HomepageData {
   mostRead: Article[];
   picks: Article[];
   sponsored: Article[];
-  leaderboard: { label: { en: string; km: string }; sponsor: string } | undefined;
-  sidebar: { label: { en: string; km: string }; sponsor: string } | undefined;
-  inContent: { label: { en: string; km: string }; sponsor: string } | undefined;
+  leaderboard: AdUnit | undefined;
+  sidebar: AdUnit | undefined;
+  inContent: AdUnit | undefined;
 }
 
 /**
@@ -384,9 +383,9 @@ export async function loadHomepage(): Promise<HomepageData> {
         mostRead: payload.mostRead,
         picks: payload.picks,
         sponsored: payload.sponsored,
-        leaderboard: payload.ads.leaderboard?.[0] ? { label: payload.ads.leaderboard[0].label, sponsor: payload.ads.leaderboard[0].sponsor } : undefined,
-        sidebar: payload.ads.sidebar?.[0] ? { label: payload.ads.sidebar[0].label, sponsor: payload.ads.sidebar[0].sponsor } : undefined,
-        inContent: payload.ads["in-content"]?.[0] ? { label: payload.ads["in-content"][0].label, sponsor: payload.ads["in-content"][0].sponsor } : undefined,
+        leaderboard: payload.ads.leaderboard?.[0],
+        sidebar: payload.ads.sidebar?.[0],
+        inContent: payload.ads["in-content"]?.[0],
       };
     } catch {
       // Fall through to the per-request parallel fetch (then mock fallbacks).

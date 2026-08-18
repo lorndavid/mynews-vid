@@ -92,7 +92,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ locale
           <ArticleBody
             article={article}
             locale={locale}
-            inContentAd={inContentAd ? { label: inContentAd.label[locale], sponsorSlug: inContentAd.sponsor } : undefined}
+            inContentAd={inContentAd ? { label: inContentAd.label[locale], sponsorSlug: inContentAd.sponsor, ad: inContentAd } : undefined}
           />
         </div>
 

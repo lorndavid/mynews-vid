@@ -2,6 +2,7 @@ import Link from "next/link";
 import { FacebookIcon, InstagramIcon, TelegramIcon, XIcon, YoutubeIcon } from "@/components/ui/brand-icons";
 import { Container } from "@/components/ui/container";
 import { FooterColumn } from "./footer-column";
+import { SiteLogo } from "@/components/brand/site-logo";
 import { t } from "@/lib/i18n";
 import { homeHref, categoryHref, staticHref } from "@/lib/links";
 import { topLevelCategories } from "@/lib/data";
@@ -34,9 +35,8 @@ export function Footer({ locale }: { locale: Locale }) {
         <div className="grid grid-cols-2 gap-x-6 gap-y-10 md:grid-cols-12">
           {/* Brand */}
           <div className="col-span-2 md:col-span-4">
-            <Link href={homeHref(locale)} className="inline-flex items-baseline gap-2">
-              <span className="font-serif text-2xl font-bold tracking-tight text-ink">SOVANN</span>
-              <span className="text-caption font-medium text-muted">សូវ៉ាន់</span>
+            <Link href={homeHref(locale)} className="inline-flex items-center">
+              <SiteLogo locale={locale} size="footer" />
             </Link>
             <p className="mt-3 max-w-xs text-body-sm text-muted">{t(locale, "footer.slogan")}</p>
             <div className="mt-5 flex items-center gap-1.5">

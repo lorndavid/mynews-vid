@@ -356,6 +356,41 @@ body {
 }
 
 /* ------------------------------------------------------------------ */
+/*  Live news ticker                                                   */
+/* ------------------------------------------------------------------ */
+
+@keyframes ticker-scroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.ticker-track {
+  display: flex;
+  width: max-content;
+  animation: ticker-scroll var(--ticker-duration, 40s) linear infinite;
+  will-change: transform;
+}
+
+.ticker-track[data-direction="right"] {
+  animation-direction: reverse;
+}
+
+.ticker-pause-hover:hover .ticker-track,
+.ticker-pause-focus .ticker-track:focus-within {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ticker-track {
+    animation: none;
+  }
+}
+
+/* ------------------------------------------------------------------ */
 /*  Utilities                                                          */
 /* ------------------------------------------------------------------ */
 

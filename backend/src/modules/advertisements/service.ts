@@ -30,11 +30,20 @@ export async function listActive(slot?: string) {
   if (slot) filter.placement = slot;
   const docs = await Advertisement.find(filter)
     .populate("imageId")
+    .populate("desktopImageId")
+    .populate("mobileImageId")
     .sort({ priority: -1, createdAt: -1 })
     .limit(20)
     .lean();
 
-  const items = docs.map((d) => toAdUnitDTO(d, (d.imageId as unknown as Parameters<typeof toAdUnitDTO>[1])));
+  const items = docs.map((d) =>
+    toAdUnitDTO(
+      d,
+      d.imageId as unknown as Parameters<typeof toAdUnitDTO>[1],
+      d.desktopImageId as unknown as Parameters<typeof toAdUnitDTO>[2],
+      d.mobileImageId as unknown as Parameters<typeof toAdUnitDTO>[3],
+    ),
+  );
   await cacheSet(key, items, 300);
   return items;
 }

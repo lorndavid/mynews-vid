@@ -12,6 +12,7 @@ import { AuthorsPage } from "./pages/authors";
 import { CommentsPage } from "./pages/comments";
 import { AdsPage } from "./pages/ads";
 import { BreakingNewsPage } from "./pages/breaking-news";
+import { LiveTickerPage } from "./pages/live-ticker";
 import { UsersPage } from "./pages/users";
 import { AnalyticsPage } from "./pages/analytics";
 import { SettingsPage } from "./pages/settings";
@@ -46,6 +47,7 @@ export function App() {
         <Route path="/comments" element={<CommentsPage />} />
         <Route path="/ads" element={<AdsPage />} />
         <Route path="/breaking-news" element={<BreakingNewsPage />} />
+        <Route path="/live-ticker" element={<LiveTickerPage />} />
         <Route path="/users" element={<UsersPage />} />
         <Route path="/analytics" element={<AnalyticsPage />} />
         <Route path="/settings" element={<SettingsPage />} />

@@ -138,6 +138,12 @@ export interface AdUnit {
   sponsor: string;
   /** Label shown above the ad ("Advertisement" / "ពាណិជ្ជកម្ម"). */
   label: Localized;
+  targetUrl?: string;
+  openInNewTab?: boolean;
+  image?: ArticleImage | null;
+  /** Responsive banner images — desktop takes priority on wide screens. */
+  desktopImage?: ArticleImage | null;
+  mobileImage?: ArticleImage | null;
 }
 
 export type SortOption = "relevance" | "newest";

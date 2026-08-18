@@ -26,7 +26,8 @@ import { publicRouter as breakingPublic, adminRouter as breakingAdmin } from "./
 import analyticsAdmin from "./modules/analytics/routes";
 import { publicRouter as searchPublic, adminRouter as searchAdmin } from "./modules/search/routes";
 import notificationsRouter from "./modules/notifications/routes";
-import { publicRouter as settingsPublic, adminRouter as settingsAdmin } from "./modules/settings/routes";
+import { publicRouter as settingsPublic, siteConfigRouter, adminRouter as settingsAdmin } from "./modules/settings/routes";
+import { publicRouter as tickerPublic, adminRouter as tickerAdmin } from "./modules/live-ticker/routes";
 import auditRouter from "./modules/audit/routes";
 import { publicRouter as newsletterPublic, adminRouter as newsletterAdmin } from "./modules/newsletter/routes";
 import { publicRouter as homepagePublic } from "./modules/homepage/routes";
@@ -85,6 +86,8 @@ export function createApp() {
   api.use("/breaking-news", breakingPublic);
   api.use("/search", searchPublic);
   api.use("/settings", settingsPublic);
+  api.use("/site", siteConfigRouter);
+  api.use("/live-ticker", tickerPublic);
   api.use("/newsletter", newsletterPublic);
   api.use("/homepage", homepagePublic);
 
@@ -103,6 +106,7 @@ export function createApp() {
   admin.use("/search", searchAdmin);
   admin.use("/notifications", notificationsRouter);
   admin.use("/settings", settingsAdmin);
+  admin.use("/live-ticker", tickerAdmin);
   admin.use("/audit-logs", auditRouter);
   admin.use("/newsletter", newsletterAdmin);
   api.use("/admin", admin);
